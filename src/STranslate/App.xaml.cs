@@ -18,6 +18,7 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 using System.Windows;
+using System.Windows.Interop;
 using Velopack;
 
 namespace STranslate;
@@ -40,8 +41,9 @@ public partial class App : ISingleInstanceApp, INavigation, IDisposable
     private AutoUpdateCheckerService? _autoUpdateCheckerService;
     private MouseSelectionService? _mouseSelectionService;
     private static bool _disposed;
-    private AppShutdownReason _shutdownReason = AppShutdownReason.ExternalOrUnknown;
+    private AppShutdownReason? _shutdownReason;
 
+    internal bool IsShutdownRequested => _shutdownReason.HasValue;
     public bool IsNavigated { get; set; }
 
     #endregion
@@ -235,15 +237,19 @@ public partial class App : ISingleInstanceApp, INavigation, IDisposable
         _mainWindow = new MainWindow();
         Current.MainWindow = _mainWindow;
         Current.MainWindow.Title = Constant.AppName;
-        _mainWindow.Loaded += (s, e) =>
-        {
-            _settings?.LazyInitialize(initializeLanguage: !_shouldShowWelcomeSetup);
-            _hotkeySettings?.LazyInitialize();
-            UpdateToolTip();
-            CheckAndShowInfo();
-            WebDavBackupOperation();
-            _autoUpdateCheckerService?.Start();
-        };
+        // Alt+Tab 样式需要 HWND；热键和 HTTP 要在主窗口首次显示前就绪。
+        new WindowInteropHelper(_mainWindow).EnsureHandle();
+        _settings!.LazyInitialize(initializeLanguage: !_shouldShowWelcomeSetup);
+        _hotkeySettings?.LazyInitialize();
+        UpdateToolTip();
+        CheckAndShowInfo();
+        RemoteBackupOperation();
+        _autoUpdateCheckerService.Start();
+
+        if (_settings.HideOnStartup)
+            _mainWindow.PrepareHiddenLayout();
+        else
+            _mainWindowViewModel.Show();
     }
 
     private void UpdateToolTip()
@@ -283,22 +289,32 @@ public partial class App : ISingleInstanceApp, INavigation, IDisposable
         }
     }
 
-    private void WebDavBackupOperation()
+    private void RemoteBackupOperation()
     {
         if (!File.Exists(DataLocation.BackupFilePath))
             return;
 
         try
         {
-            var filePath = File.ReadAllText(DataLocation.BackupFilePath);
-            if (string.IsNullOrWhiteSpace(filePath))
+            var content = File.ReadAllText(DataLocation.BackupFilePath);
+            if (string.IsNullOrWhiteSpace(content))
             {
-                _logger?.LogWarning("The backup file is empty, will not show the message box.");
+                _logger?.LogWarning("The backup file is empty, will not upload.");
                 return;
             }
 
-            _ = Ioc.Default.GetRequiredService<BackupService>()
-                .PostWebDavBackupAsync(filePath);
+            var (type, filePath) = BackupTransferState.Parse(content);
+            if (string.IsNullOrWhiteSpace(filePath))
+            {
+                _logger?.LogWarning("The backup file path is empty, will not upload.");
+                return;
+            }
+
+            var backupService = Ioc.Default.GetRequiredService<BackupService>();
+            if (type == BackupType.S3)
+                _ = backupService.PostS3BackupAsync(filePath);
+            else
+                _ = backupService.PostWebDavBackupAsync(filePath);
         }
         catch (Exception ex)
         {
@@ -469,7 +485,7 @@ public partial class App : ISingleInstanceApp, INavigation, IDisposable
 
         Current.Exit += (s, e) =>
         {
-            _logger?.LogInformation("Application Exit. Reason: {Reason}", _shutdownReason);
+            _logger?.LogInformation("Application Exit. Reason: {Reason}", _shutdownReason ?? AppShutdownReason.ExternalOrUnknown);
             Dispose();
         };
 
