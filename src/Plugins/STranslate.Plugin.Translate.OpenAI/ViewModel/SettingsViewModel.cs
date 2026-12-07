@@ -1,17 +1,31 @@
+using STranslate.Plugin.ModelSelection;
+using SdkModelPicker = STranslate.Plugin.ModelSelection.ModelPicker;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using iNKORE.UI.WPF.Modern.Controls;
 using Microsoft.Extensions.Logging;
+using STranslate.Plugin.Translate.OpenAI.View;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Windows;
 
 namespace STranslate.Plugin.Translate.OpenAI.ViewModel;
 
 public partial class SettingsViewModel : ObservableObject, IDisposable
 {
+    private IDisposable? _modelPicker;
+    public IDisposable ModelPicker => _modelPicker ??= SdkModelPicker.ForSettings(
+        this, _context, ModelCatalogs.OpenAI, () => new(_settings.Url, _settings.ApiKey),
+        _settings.Model, _settings.Models, id =>
+        {
+            _settings.Model = id;
+            _context.SaveSettingStorage<Settings>();
+        });
+
     private readonly IPluginContext _context;
     private readonly Settings _settings;
     private bool _isUpdating = false;
+    private bool _disposed;
     public Main Main { get; }
 
     public SettingsViewModel(IPluginContext context, Settings settings, Main main)
@@ -24,24 +38,14 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
         Url = _settings.Url;
         ApiKey = _settings.ApiKey;
         Model = _settings.Model;
-        Models = new ObservableCollection<string>(_settings.Models);
+        _settings.Models ??= [];
+        Models = [.. _settings.Models.Append(Model ?? string.Empty)
+            .Where(id => !string.IsNullOrWhiteSpace(id)).Distinct(StringComparer.Ordinal)];
         Temperature = _settings.Temperature;
         SendTemperature = _settings.SendTemperature;
-        AdditionalParametersJson = _settings.AdditionalParametersJson;
+        AdditionalParametersJson = _settings.AdditionalParametersJson ?? string.Empty;
 
         PropertyChanged += OnPropertyChanged;
-        Models.CollectionChanged += OnModelsCollectionChanged;
-    }
-
-    private void OnModelsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        if (e.Action is NotifyCollectionChangedAction.Add or
-                       NotifyCollectionChangedAction.Remove or
-                       NotifyCollectionChangedAction.Replace)
-        {
-            _settings.Models = [.. Models];
-            _context.SaveSettingStorage<Settings>();
-        }
     }
 
     private void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -77,14 +81,38 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
     }
 
     [ObservableProperty] public partial string ValidateResult { get; set; } = string.Empty;
-    [ObservableProperty] public partial OpenAIApiMode ApiMode { get; set; }
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(AdditionalParametersSummary))]
+    public partial OpenAIApiMode ApiMode { get; set; }
     [ObservableProperty] public partial string Url { get; set; }
     [ObservableProperty] public partial string ApiKey { get; set; }
     [ObservableProperty] public partial string? Model { get; set; }
-    [ObservableProperty] public partial ObservableCollection<string> Models { get; set; }
+    public ObservableCollection<string> Models { get; }
     [ObservableProperty] public partial double Temperature { get; set; }
     [ObservableProperty] public partial bool SendTemperature { get; set; }
-    [ObservableProperty] public partial string AdditionalParametersJson { get; set; }
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(AdditionalParametersSummary))]
+    public partial string AdditionalParametersJson { get; private set; }
+
+    public string AdditionalParametersSummary
+    {
+        get
+        {
+            const string prefix = "STranslate_Plugin_Translate_OpenAI_AdditionalParameters_";
+            try
+            {
+                var parameters = OpenAIProtocol.ParseAdditionalParameters(ApiMode, AdditionalParametersJson, _context.GetTranslation);
+                if (parameters.Count == 0) return _context.GetTranslation(prefix + "Empty");
+
+                var names = parameters.Select(parameter => parameter.Key.ReplaceLineEndings(" ")).Take(2).ToArray();
+                var preview = names.Length == 1 ? names[0] : string.Format(_context.GetTranslation(prefix + "KeyPair"), names[0], names[1]);
+                if (parameters.Count > names.Length) preview += "…";
+                return string.Format(_context.GetTranslation(prefix + "Summary"), parameters.Count, preview);
+            }
+            catch (FormatException)
+            {
+                return _context.GetTranslation(prefix + "NeedsReview");
+            }
+        }
+    }
 
     public string FinalUrl => OpenAIProtocol.BuildFinalUrl(Url, ApiMode);
 
@@ -92,16 +120,19 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
 
     partial void OnUrlChanged(string value) => OnPropertyChanged(nameof(FinalUrl));
 
-    [RelayCommand]
-    private void AddModel(string model)
+    public void CommitModel(string text)
     {
-        if (_isUpdating || string.IsNullOrWhiteSpace(model) || Models.Contains(model))
-            return;
+        if (_isUpdating || _disposed) return;
 
         using var _ = new UpdateGuard(this);
-
-        Models.Add(model);
-        Model = model;
+        var id = text.Trim();
+        var added = id.Length > 0 && !_settings.Models.Contains(id);
+        if (added) _settings.Models.Add(id);
+        if (id.Length > 0 && !Models.Contains(id)) Models.Add(id);
+        if (Model != id)
+            Model = id;
+        else if (added)
+            _context.SaveSettingStorage<Settings>();
     }
 
     [RelayCommand]
@@ -112,26 +143,25 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
 
         using var _ = new UpdateGuard(this);
 
-        if (Model == model)
-            Model = Models.Count > 1 ? Models.First(m => m != model) : string.Empty;
-
+        var removed = _settings.Models.RemoveAll(id => id == model) > 0;
         Models.Remove(model);
+        if (Model == model)
+            Model = Models.FirstOrDefault() ?? string.Empty;
+        else if (removed)
+            _context.SaveSettingStorage<Settings>();
     }
 
     [RelayCommand]
-    private void EditPrompt()
+    private void EditPrompt(System.Windows.Window owner) => Main.PromptSelection.Edit(owner);
+
+    [RelayCommand]
+    private async Task EditAdditionalParametersAsync(FrameworkElement element)
     {
-        var dialog = _context.GetPromptEditWindow(Main.Prompts);
-
-        if (dialog.ShowDialog() == true)
-        {
-            // 保存更新后的 Prompts
-            _settings.Prompts = [.. Main.Prompts.Select(p => p.Clone())];
-            _context.SaveSettingStorage<Settings>();
-
-            // 更新选中项
-            Main.SelectedPrompt = Main.Prompts.FirstOrDefault(p => p.IsEnabled);
-        }
+        if (Window.GetWindow(element) is not { } owner) return;
+        var editor = new AdditionalParametersEditor(ApiMode, AdditionalParametersJson, _context.GetTranslation);
+        var result = await new AdditionalParametersDialog(editor).ShowAsync(owner);
+        if (result == ContentDialogResult.Primary && editor.ValueToSave is { } value)
+            AdditionalParametersJson = value;
     }
 
     [RelayCommand]
@@ -153,8 +183,9 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        _disposed = true;
+        _modelPicker?.Dispose();
         PropertyChanged -= OnPropertyChanged;
-        Models.CollectionChanged -= OnModelsCollectionChanged;
     }
 
     // 辅助类和记录

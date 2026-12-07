@@ -569,6 +569,25 @@
     <sys:String x:Key="TranslateFail">翻译失败</sys:String>
 
     <!--  // Prompt //  -->
+    <sys:String x:Key="PromptLibraryTitle">提示词</sys:String>
+    <sys:String x:Key="SharedPromptEdit">编辑共享提示词</sys:String>
+    <sys:String x:Key="SharedPromptName">提示词名称</sys:String>
+    <sys:String x:Key="SharedPromptUsedBy">正在使用此提示词的服务：{0}</sys:String>
+    <sys:String x:Key="PromptImport">导入提示词</sys:String>
+    <sys:String x:Key="PromptExport">导出提示词</sys:String>
+    <sys:String x:Key="PromptImportEmpty">这个文件中没有可导入的提示词。</sys:String>
+    <sys:String x:Key="PromptImportCount">已新增 {0} 条提示词。</sys:String>
+    <sys:String x:Key="PromptImportFailed">导入失败</sys:String>
+    <sys:String x:Key="SharedPromptUp">上移</sys:String>
+    <sys:String x:Key="SharedPromptDown">下移</sys:String>
+    <sys:String x:Key="SharedPromptInvalid">请输入提示词名称，并为每条消息填写内容。</sys:String>
+    <sys:String x:Key="SharedPromptDuplicateName">该用途下已有同名提示词，请换一个名称。</sys:String>
+    <sys:String x:Key="SharedPromptDelete">删除共享提示词“{0}”？</sys:String>
+    <sys:String x:Key="SharedPromptRevert">以下服务将恢复默认提示词：{0}</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">删除后，此分类的默认提示词将改为“{0}”。</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">这是此分类的最后一条提示词。删除后将恢复内置提示词“{0}”作为默认项。</sys:String>
+    <sys:String x:Key="SharedPromptTextVariables">可用变量：$source（源语言）、$target（目标语言）、$content（原文）</sys:String>
+    <sys:String x:Key="SharedPromptOcrVariables">可用变量：$target（识别语言）。图片随请求发送。</sys:String>
     <sys:String x:Key="NewPrompt">新提示词</sys:String>
     <sys:String x:Key="NewPromptSuffix">_新</sys:String>
     <sys:String x:Key="EditPrompt">编辑提示词</sys:String>
@@ -913,8 +932,8 @@
     <sys:String x:Key="ApiKey_Suggestion">请输入密钥</sys:String>
     <sys:String x:Key="Model">请选择模型</sys:String>
     <sys:String x:Key="Prompt_Header">提示词配置</sys:String>
-    <sys:String x:Key="Prompt_Description">选择或编辑翻译使用的提示词模板</sys:String>
-    <sys:String x:Key="Prompt_Placeholder">选择提示词模板</sys:String>
+    <sys:String x:Key="Prompt_Description">选择或编辑翻译使用的提示词</sys:String>
+    <sys:String x:Key="Prompt_Placeholder">选择提示词</sys:String>
     <sys:String x:Key="EditPrompt_ToolTip">编辑提示词</sys:String>
     <sys:String x:Key="EditPrompt_Content">编辑</sys:String>
     <sys:String x:Key="Temperature">温度控制</sys:String>
@@ -950,5 +969,15 @@
     <sys:String x:Key="General_TextPreprocessingRequestUnavailable">未记录请求文本</sys:String>
     <sys:String x:Key="General_TextPreprocessingSummary">仅替换发送文本，保留原文。</sys:String>
     <sys:String x:Key="General_TextPreprocessingScopeTitle">适用范围</sys:String>
+    <sys:String x:Key="ModelSelection_RefreshModels">刷新模型列表</sys:String>
+    <sys:String x:Key="ModelSelection_CancelRefreshModels">取消获取模型</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoading">正在获取模型…</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoaded">已获取 {0} 个模型。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsUnavailable">未获取到模型列表，可手动输入模型 ID。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsInvalidResponse">服务返回的模型列表格式无效。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsTimeout">获取模型超时。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsRequestFailed">获取模型失败，请检查地址和密钥。</sys:String>
+    <sys:String x:Key="ModelSelection_VisionUnknown">视觉能力待确认</sys:String>
+    <sys:String x:Key="ModelSelection_OnlineModel">线上模型，选中后保存到本地。</sys:String>
     <sys:String x:Key="MarkdownRender">MD渲染</sys:String>
 </ResourceDictionary>

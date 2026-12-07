@@ -549,6 +549,25 @@
     <sys:String x:Key="TranslateFail">Не удалось перевести</sys:String>
 
     <!--  // Prompt //  -->
+    <sys:String x:Key="PromptLibraryTitle">Промпты</sys:String>
+    <sys:String x:Key="SharedPromptEdit">Изменить общий промпт</sys:String>
+    <sys:String x:Key="SharedPromptName">Имя промпта</sys:String>
+    <sys:String x:Key="SharedPromptUsedBy">Промпт используют: {0}</sys:String>
+    <sys:String x:Key="PromptImport">Импортировать промпты</sys:String>
+    <sys:String x:Key="PromptExport">Экспортировать промпты</sys:String>
+    <sys:String x:Key="PromptImportEmpty">В этом файле нет промптов для импорта.</sys:String>
+    <sys:String x:Key="PromptImportCount">Добавлено промптов: {0}.</sys:String>
+    <sys:String x:Key="PromptImportFailed">Ошибка импорта</sys:String>
+    <sys:String x:Key="SharedPromptUp">Вверх</sys:String>
+    <sys:String x:Key="SharedPromptDown">Вниз</sys:String>
+    <sys:String x:Key="SharedPromptInvalid">Укажите имя и заполните хотя бы одно сообщение. Сообщения не должны быть пустыми.</sys:String>
+    <sys:String x:Key="SharedPromptDuplicateName">В этой категории уже есть промпт с таким именем.</sys:String>
+    <sys:String x:Key="SharedPromptDelete">Удалить общий промпт «{0}»?</sys:String>
+    <sys:String x:Key="SharedPromptRevert">Эти службы перейдут на промпт по умолчанию: {0}</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">Промптом по умолчанию для этой категории станет «{0}».</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">Это последний промпт в категории. После удаления встроенный промпт «{0}» будет восстановлен и выбран по умолчанию.</sys:String>
+    <sys:String x:Key="SharedPromptTextVariables">Переменные: $source (исходный язык), $target (язык перевода), $content (исходный текст)</sys:String>
+    <sys:String x:Key="SharedPromptOcrVariables">Переменная: $target (язык распознавания). Изображение отправляется с запросом.</sys:String>
     <sys:String x:Key="NewPrompt">Новый промпт</sys:String>
     <sys:String x:Key="NewPromptSuffix">_Новый</sys:String>
     <sys:String x:Key="EditPrompt">Изменить промпт</sys:String>
@@ -892,8 +911,8 @@
     <sys:String x:Key="ApiKey_Suggestion">Введите ключ API</sys:String>
     <sys:String x:Key="Model">Модель</sys:String>
     <sys:String x:Key="Prompt_Header">Настройка промпта</sys:String>
-    <sys:String x:Key="Prompt_Description">Выберите или отредактируйте шаблон промпта для перевода</sys:String>
-    <sys:String x:Key="Prompt_Placeholder">Выберите шаблон промпта</sys:String>
+    <sys:String x:Key="Prompt_Description">Выберите или отредактируйте промпт для перевода</sys:String>
+    <sys:String x:Key="Prompt_Placeholder">Выберите промпт</sys:String>
     <sys:String x:Key="EditPrompt_ToolTip">Изменить промпт</sys:String>
     <sys:String x:Key="EditPrompt_Content">Изменить</sys:String>
     <sys:String x:Key="Temperature">Температура</sys:String>
@@ -946,4 +965,14 @@
     <sys:String x:Key="General_TextPreprocessingRequestUnavailable">Текст запроса не сохранён</sys:String>
     <sys:String x:Key="General_TextPreprocessingSummary">Заменяется только отправляемый текст, оригинал сохраняется.</sys:String>
     <sys:String x:Key="General_TextPreprocessingScopeTitle">Область применения</sys:String>
+    <sys:String x:Key="ModelSelection_RefreshModels">Обновить список моделей</sys:String>
+    <sys:String x:Key="ModelSelection_CancelRefreshModels">Отменить загрузку списка моделей</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoading">Загрузка моделей…</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoaded">Получено моделей: {0}.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsUnavailable">Список моделей недоступен. Можно ввести идентификатор модели вручную.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsInvalidResponse">Сервис вернул некорректный список моделей.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsTimeout">Истекло время ожидания списка моделей.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsRequestFailed">Не удалось получить модели. Проверьте адрес и ключ.</sys:String>
+    <sys:String x:Key="ModelSelection_VisionUnknown">Поддержка изображений не подтверждена</sys:String>
+    <sys:String x:Key="ModelSelection_OnlineModel">Модель из каталога. Выберите её, чтобы сохранить локально.</sys:String>
 </ResourceDictionary>

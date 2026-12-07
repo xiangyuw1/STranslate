@@ -569,6 +569,25 @@
     <sys:String x:Key="TranslateFail">Translate failed</sys:String>
 
     <!--  // Prompt //  -->
+    <sys:String x:Key="PromptLibraryTitle">Prompts</sys:String>
+    <sys:String x:Key="SharedPromptEdit">Edit shared prompt</sys:String>
+    <sys:String x:Key="SharedPromptName">Prompt name</sys:String>
+    <sys:String x:Key="SharedPromptUsedBy">Services using this prompt: {0}</sys:String>
+    <sys:String x:Key="PromptImport">Import prompts</sys:String>
+    <sys:String x:Key="PromptExport">Export prompts</sys:String>
+    <sys:String x:Key="PromptImportEmpty">This file contains no prompts to import.</sys:String>
+    <sys:String x:Key="PromptImportCount">New prompts added: {0}.</sys:String>
+    <sys:String x:Key="PromptImportFailed">Import failed</sys:String>
+    <sys:String x:Key="SharedPromptUp">Move up</sys:String>
+    <sys:String x:Key="SharedPromptDown">Move down</sys:String>
+    <sys:String x:Key="SharedPromptInvalid">Enter a name and at least one message. Fill in each message.</sys:String>
+    <sys:String x:Key="SharedPromptDuplicateName">A prompt with this name already exists in this category.</sys:String>
+    <sys:String x:Key="SharedPromptDelete">Delete the shared prompt “{0}”?</sys:String>
+    <sys:String x:Key="SharedPromptRevert">These services will use their default prompt: {0}</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">“{0}” will become the default prompt for this category.</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">This is the last prompt in this category. Deleting it will restore the built-in prompt “{0}” as the default.</sys:String>
+    <sys:String x:Key="SharedPromptTextVariables">Variables: $source (source language), $target (target language), $content (input text)</sys:String>
+    <sys:String x:Key="SharedPromptOcrVariables">Variable: $target (recognition language). The image is sent with the request.</sys:String>
     <sys:String x:Key="NewPrompt">New Prompt</sys:String>
     <sys:String x:Key="NewPromptSuffix">_New</sys:String>
     <sys:String x:Key="EditPrompt">Edit Prompt</sys:String>
@@ -912,8 +931,8 @@
     <sys:String x:Key="ApiKey_Suggestion">Please enter API Key</sys:String>
     <sys:String x:Key="Model">Select Model</sys:String>
     <sys:String x:Key="Prompt_Header">Prompt Configuration</sys:String>
-    <sys:String x:Key="Prompt_Description">Select or edit the prompt template used for translation</sys:String>
-    <sys:String x:Key="Prompt_Placeholder">Select prompt template</sys:String>
+    <sys:String x:Key="Prompt_Description">Select or edit the prompt used for translation</sys:String>
+    <sys:String x:Key="Prompt_Placeholder">Select a prompt</sys:String>
     <sys:String x:Key="EditPrompt_ToolTip">Edit Prompt</sys:String>
     <sys:String x:Key="EditPrompt_Content">Edit</sys:String>
     <sys:String x:Key="Temperature">Temperature Control</sys:String>
@@ -949,5 +968,15 @@
     <sys:String x:Key="General_TextPreprocessingRequestUnavailable">Request text was not recorded</sys:String>
     <sys:String x:Key="General_TextPreprocessingSummary">Replace outgoing text while keeping the original.</sys:String>
     <sys:String x:Key="General_TextPreprocessingScopeTitle">Scope</sys:String>
+    <sys:String x:Key="ModelSelection_RefreshModels">Refresh model list</sys:String>
+    <sys:String x:Key="ModelSelection_CancelRefreshModels">Cancel fetching models</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoading">Fetching models…</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoaded">Fetched {0} models.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsUnavailable">No model list available. You can enter a model ID manually.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsInvalidResponse">The service returned an invalid model list.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsTimeout">The model request timed out.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsRequestFailed">Could not fetch models. Check the address and credentials.</sys:String>
+    <sys:String x:Key="ModelSelection_VisionUnknown">Image support unconfirmed</sys:String>
+    <sys:String x:Key="ModelSelection_OnlineModel">Online model. Select to save locally.</sys:String>
     <sys:String x:Key="MarkdownRender">MD Render</sys:String>
 </ResourceDictionary>

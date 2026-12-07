@@ -550,6 +550,25 @@
     <sys:String x:Key="TranslateFail">Çeviri başarısız</sys:String>
 
     <!--  // İstem //  -->
+    <sys:String x:Key="PromptLibraryTitle">İstemler</sys:String>
+    <sys:String x:Key="SharedPromptEdit">Paylaşılan istemi düzenle</sys:String>
+    <sys:String x:Key="SharedPromptName">İstem adı</sys:String>
+    <sys:String x:Key="SharedPromptUsedBy">Bu istemi kullanan hizmetler: {0}</sys:String>
+    <sys:String x:Key="PromptImport">İstemleri içe aktar</sys:String>
+    <sys:String x:Key="PromptExport">İstemleri dışa aktar</sys:String>
+    <sys:String x:Key="PromptImportEmpty">Bu dosyada içe aktarılacak istem yok.</sys:String>
+    <sys:String x:Key="PromptImportCount">Eklenen istem sayısı: {0}.</sys:String>
+    <sys:String x:Key="PromptImportFailed">İçe aktarma başarısız</sys:String>
+    <sys:String x:Key="SharedPromptUp">Yukarı taşı</sys:String>
+    <sys:String x:Key="SharedPromptDown">Aşağı taşı</sys:String>
+    <sys:String x:Key="SharedPromptInvalid">Bir ad girin ve en az bir ileti ekleyin. Her iletiyi doldurun.</sys:String>
+    <sys:String x:Key="SharedPromptDuplicateName">Bu kategoride aynı ada sahip bir istem var.</sys:String>
+    <sys:String x:Key="SharedPromptDelete">“{0}” paylaşılan istem silinsin mi?</sys:String>
+    <sys:String x:Key="SharedPromptRevert">Şu hizmetler varsayılan isteme dönecek: {0}</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">Bu kategorinin varsayılan istemi “{0}” olacak.</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">Bu kategorideki son istem. Silindiğinde yerleşik “{0}” istemi geri yüklenip varsayılan olarak kullanılacak.</sys:String>
+    <sys:String x:Key="SharedPromptTextVariables">Değişkenler: $source (kaynak dil), $target (hedef dil), $content (kaynak metin)</sys:String>
+    <sys:String x:Key="SharedPromptOcrVariables">Değişken: $target (tanıma dili). Görüntü istekle birlikte gönderilir.</sys:String>
     <sys:String x:Key="NewPrompt">Yeni İstem</sys:String>
     <sys:String x:Key="NewPromptSuffix">_Yeni</sys:String>
     <sys:String x:Key="EditPrompt">İstemi Düzenle</sys:String>
@@ -894,8 +913,8 @@
     <sys:String x:Key="ApiKey_Suggestion">Lütfen API Anahtarını girin</sys:String>
     <sys:String x:Key="Model">Model Seç</sys:String>
     <sys:String x:Key="Prompt_Header">İstem Yapılandırması</sys:String>
-    <sys:String x:Key="Prompt_Description">Çeviri için kullanılan istem şablonunu seçin veya düzenleyin.</sys:String>
-    <sys:String x:Key="Prompt_Placeholder">İstem şablonu seçin</sys:String>
+    <sys:String x:Key="Prompt_Description">Çeviri için kullanılan istemi seçin veya düzenleyin.</sys:String>
+    <sys:String x:Key="Prompt_Placeholder">İstem seçin</sys:String>
     <sys:String x:Key="EditPrompt_ToolTip">İstemi Düzenle</sys:String>
     <sys:String x:Key="EditPrompt_Content">Düzenle</sys:String>
     <sys:String x:Key="Temperature">Sıcaklık Kontrolü</sys:String>
@@ -948,4 +967,14 @@
     <sys:String x:Key="General_TextPreprocessingRequestUnavailable">İstek metni kaydedilmemiş</sys:String>
     <sys:String x:Key="General_TextPreprocessingSummary">Özgün metni korur, yalnızca gönderilen metni değiştirir.</sys:String>
     <sys:String x:Key="General_TextPreprocessingScopeTitle">Kapsam</sys:String>
+    <sys:String x:Key="ModelSelection_RefreshModels">Model listesini yenile</sys:String>
+    <sys:String x:Key="ModelSelection_CancelRefreshModels">Model listesini almayı iptal et</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoading">Modeller alınıyor…</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoaded">{0} model alındı.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsUnavailable">Model listesi alınamadı. Model kimliğini elle girebilirsiniz.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsInvalidResponse">Hizmet geçersiz bir model listesi döndürdü.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsTimeout">Model isteği zaman aşımına uğradı.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsRequestFailed">Modeller alınamadı. Adresi ve anahtarı kontrol edin.</sys:String>
+    <sys:String x:Key="ModelSelection_VisionUnknown">Görsel desteği doğrulanmadı</sys:String>
+    <sys:String x:Key="ModelSelection_OnlineModel">Çevrimiçi model. Cihaza kaydetmek için seçin.</sys:String>
 </ResourceDictionary>

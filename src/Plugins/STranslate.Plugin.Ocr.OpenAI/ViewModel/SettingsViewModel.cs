@@ -1,3 +1,5 @@
+using STranslate.Plugin.ModelSelection;
+using SdkModelPicker = STranslate.Plugin.ModelSelection.ModelPicker;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
@@ -9,6 +11,15 @@ namespace STranslate.Plugin.Ocr.OpenAI.ViewModel;
 
 public partial class SettingsViewModel : ObservableObject, IDisposable
 {
+    private IDisposable? _modelPicker;
+    public IDisposable ModelPicker => _modelPicker ??= SdkModelPicker.ForSettings(
+        this, _context, ModelCatalogs.OpenAI, () => new(_settings.Url, _settings.ApiKey, requireVision: true),
+        _settings.Model, _settings.Models, id =>
+        {
+            _settings.Model = id;
+            _context.SaveSettingStorage<Settings>();
+        });
+
     private readonly IPluginContext _context;
     private readonly Settings _settings;
     private bool _isUpdating = false;
@@ -23,7 +34,8 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
         Url = _settings.Url;
         ApiKey = _settings.ApiKey;
         Model = _settings.Model;
-        Models = new ObservableCollection<string>(_settings.Models);
+        settings.Models ??= [];
+        Models = [.. settings.Models];
         Temperature = _settings.Temperature;
 
         PropertyChanged += OnPropertyChanged;
@@ -98,20 +110,7 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand]
-    private void EditPrompt()
-    {
-        var dialog = _context.GetPromptEditWindow(Main.Prompts);
-
-        if (dialog.ShowDialog() == true)
-        {
-            // 保存更新后的 Prompts
-            _settings.Prompts = [.. Main.Prompts.Select(p => p.Clone())];
-            _context.SaveSettingStorage<Settings>();
-
-            // 更新选中项
-            Main.SelectedPrompt = Main.Prompts.FirstOrDefault(p => p.IsEnabled);
-        }
-    }
+    private void EditPrompt(System.Windows.Window owner) => Main.PromptSelection.Edit(owner);
 
     [RelayCommand]
     public async Task ValidateAsync()
@@ -126,15 +125,7 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
             model = string.IsNullOrEmpty(model) ? "gpt-4o" : model;
 
             // 替换Prompt关键字
-            var prompt = (Main.Prompts.FirstOrDefault(x => x.IsEnabled) ?? throw new Exception("请先完善Prompt配置"));
-            var messages = prompt.Clone().Items;
-            foreach (var item in messages)
-            {
-                item.Content = item.Content
-                    .Replace("$source", "en-US")
-                    .Replace("$target", "zh-CN")
-                    .Replace("$content", "Hello world");
-            }
+            var messages = Main.PromptSelection.SelectedPrompt.Render(null, "zh-CN", null);
 
             // 温度限定
             var temperature = Math.Clamp(_settings.Temperature, 0, 2);
@@ -162,6 +153,7 @@ public partial class SettingsViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        _modelPicker?.Dispose();
         PropertyChanged -= OnPropertyChanged;
         Models.CollectionChanged -= OnModelsCollectionChanged;
     }
