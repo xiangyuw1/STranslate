@@ -49,6 +49,9 @@
     <sys:String x:Key="General_DisableGlobalHotkeys">グローバルホットキーを無効化</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreen">全画面モードでホットキーを無視</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreenDescription">「グローバルホットキーを無効化」より優先度が低く、主にゲーム等の場面で使用します。</sys:String>
+    <sys:String x:Key="General_FavoriteLanguages">よく使う言語</sys:String>
+    <sys:String x:Key="General_FavoriteLanguagesDescription">翻訳と OCR の言語リストに表示する言語を選びます。選択をすべて解除すると、すべての言語が表示されます。</sys:String>
+    <sys:String x:Key="SelectLanguages">言語を選択</sys:String>
     <sys:String x:Key="General_LanguageDetector">言語検出</sys:String>
     <sys:String x:Key="General_LocalDetector">ローカル認識における英数字の割合</sys:String>
     <sys:String x:Key="General_LocalDetectorDescription">「ローカル認識」において、英字が全文字数に占める割合の閾値を設定します。</sys:String>
@@ -538,8 +541,8 @@
     <sys:String x:Key="SharedPromptEdit">共有プロンプトを編集</sys:String>
     <sys:String x:Key="SharedPromptName">プロンプト名</sys:String>
     <sys:String x:Key="SharedPromptUsedBy">使用中のサービス：{0}</sys:String>
-    <sys:String x:Key="PromptImport">プロンプトをインポート</sys:String>
-    <sys:String x:Key="PromptExport">プロンプトをエクスポート</sys:String>
+    <sys:String x:Key="PromptImport">インポート</sys:String>
+    <sys:String x:Key="PromptExport">エクスポート</sys:String>
     <sys:String x:Key="PromptImportEmpty">このファイルにはインポートできるプロンプトがありません。</sys:String>
     <sys:String x:Key="PromptImportCount">追加したプロンプトの数：{0}</sys:String>
     <sys:String x:Key="PromptImportFailed">インポートに失敗しました</sys:String>
@@ -547,10 +550,9 @@
     <sys:String x:Key="SharedPromptDown">下へ</sys:String>
     <sys:String x:Key="SharedPromptInvalid">名前と各メッセージの内容を入力してください。</sys:String>
     <sys:String x:Key="SharedPromptDuplicateName">この種類には同じ名前のプロンプトがあります。</sys:String>
-    <sys:String x:Key="SharedPromptDelete">共有プロンプト「{0}」を削除しますか？</sys:String>
     <sys:String x:Key="SharedPromptRevert">次のサービスは既定のプロンプトに戻ります：{0}</sys:String>
-    <sys:String x:Key="SharedPromptNewDefault">このカテゴリの既定のプロンプトは「{0}」になります。</sys:String>
-    <sys:String x:Key="SharedPromptRestoreDefault">このカテゴリの最後のプロンプトです。削除すると、組み込みの「{0}」が既定のプロンプトとして復元されます。</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">{0}の既定のプロンプトは「{1}」になります。</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">{0}の既定のプロンプトとして、組み込みの「{1}」を復元します。</sys:String>
     <sys:String x:Key="SharedPromptTextVariables">変数：$source（原文の言語）、$target（訳文の言語）、$content（原文）</sys:String>
     <sys:String x:Key="SharedPromptOcrVariables">変数：$target（認識言語）。画像はリクエストと共に送信されます。</sys:String>
     <sys:String x:Key="NewPrompt">新しいプロンプト</sys:String>

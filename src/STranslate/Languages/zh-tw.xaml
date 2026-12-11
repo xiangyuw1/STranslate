@@ -52,6 +52,9 @@
     <sys:String x:Key="General_DisableGlobalHotkeys">停用全域快捷鍵</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreen">全螢幕模式下忽略快捷鍵</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreenDescription">優先順序低於「停用全域快捷鍵」，一般用於遊戲場景。</sys:String>
+    <sys:String x:Key="General_FavoriteLanguages">常用語言</sys:String>
+    <sys:String x:Key="General_FavoriteLanguagesDescription">選擇翻譯和 OCR 下拉式選單顯示的語言。清除勾選即可顯示全部語言。</sys:String>
+    <sys:String x:Key="SelectLanguages">選擇語言</sys:String>
     <sys:String x:Key="General_LanguageDetector">語言檢測器</sys:String>
     <sys:String x:Key="General_LocalDetector">本地識別中英字元比例</sys:String>
     <sys:String x:Key="General_LocalDetectorDescription">僅針對「本地識別」中英文情況下英文字元佔總字元數的比例。</sys:String>
@@ -553,8 +556,8 @@
     <sys:String x:Key="SharedPromptEdit">編輯共用提示詞</sys:String>
     <sys:String x:Key="SharedPromptName">提示詞名稱</sys:String>
     <sys:String x:Key="SharedPromptUsedBy">正在使用此提示詞的服務：{0}</sys:String>
-    <sys:String x:Key="PromptImport">匯入提示詞</sys:String>
-    <sys:String x:Key="PromptExport">匯出提示詞</sys:String>
+    <sys:String x:Key="PromptImport">匯入</sys:String>
+    <sys:String x:Key="PromptExport">匯出</sys:String>
     <sys:String x:Key="PromptImportEmpty">這個檔案中沒有可匯入的提示詞。</sys:String>
     <sys:String x:Key="PromptImportCount">已新增 {0} 個提示詞。</sys:String>
     <sys:String x:Key="PromptImportFailed">匯入失敗</sys:String>
@@ -562,10 +565,9 @@
     <sys:String x:Key="SharedPromptDown">下移</sys:String>
     <sys:String x:Key="SharedPromptInvalid">請輸入提示詞名稱，並為每則訊息填寫內容。</sys:String>
     <sys:String x:Key="SharedPromptDuplicateName">此類別已有同名提示詞，請更換名稱。</sys:String>
-    <sys:String x:Key="SharedPromptDelete">刪除共用提示詞「{0}」？</sys:String>
     <sys:String x:Key="SharedPromptRevert">以下服務將恢復預設提示詞：{0}</sys:String>
-    <sys:String x:Key="SharedPromptNewDefault">刪除後，此分類的預設提示詞將改為「{0}」。</sys:String>
-    <sys:String x:Key="SharedPromptRestoreDefault">這是此分類的最後一個提示詞。刪除後將還原內建提示詞「{0}」作為預設項目。</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">{0}的預設提示詞將改為「{1}」。</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">{0}將還原內建預設提示詞「{1}」。</sys:String>
     <sys:String x:Key="SharedPromptTextVariables">可用變數：$source（來源語言）、$target（目標語言）、$content（原文）</sys:String>
     <sys:String x:Key="SharedPromptOcrVariables">可用變數：$target（辨識語言）。圖片隨要求傳送。</sys:String>
     <sys:String x:Key="NewPrompt">新提示詞</sys:String>

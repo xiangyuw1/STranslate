@@ -52,6 +52,9 @@
     <sys:String x:Key="General_DisableGlobalHotkeys">غیرفعال‌ کردن کلیدهای میانبر سراسری</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreen">نادیده گرفتن میانبرها در حالت تمام‌صفحه</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreenDescription">اولویت کمتری نسبت به "غیرفعال‌سازی کلیدهای میانبر سراسری" دارد و معمولاً برای بازی‌ها استفاده می‌شود.</sys:String>
+    <sys:String x:Key="General_FavoriteLanguages">زبان‌های پرکاربرد</sys:String>
+    <sys:String x:Key="General_FavoriteLanguagesDescription">زبان‌های فهرست ترجمه و OCR را انتخاب کنید. برای نمایش همهٔ زبان‌ها، همهٔ انتخاب‌ها را پاک کنید.</sys:String>
+    <sys:String x:Key="SelectLanguages">انتخاب زبان‌ها</sys:String>
     <sys:String x:Key="General_LanguageDetector">تشخیص‌دهنده زبان</sys:String>
     <sys:String x:Key="General_LocalDetector">نسبت کاراکترهای انگلیسی به چینی در تشخیص محلی</sys:String>
     <sys:String x:Key="General_LocalDetectorDescription">تنها برای "تشخیص محلی" جهت تعیین نسبت کاراکترهای انگلیسی به کل کاراکترها در متون دو زبانه کاربرد دارد.</sys:String>
@@ -563,8 +566,8 @@ localhost;127.*;10.*;192.168.*;*.example.com</sys:String>
     <sys:String x:Key="SharedPromptEdit">ویرایش دستور مشترک</sys:String>
     <sys:String x:Key="SharedPromptName">نام دستور</sys:String>
     <sys:String x:Key="SharedPromptUsedBy">سرویس‌های استفاده‌کننده از دستور: {0}</sys:String>
-    <sys:String x:Key="PromptImport">وارد کردن دستورها</sys:String>
-    <sys:String x:Key="PromptExport">صدور دستورها</sys:String>
+    <sys:String x:Key="PromptImport">وارد کردن</sys:String>
+    <sys:String x:Key="PromptExport">صدور</sys:String>
     <sys:String x:Key="PromptImportEmpty">این فایل هیچ دستوری برای وارد کردن ندارد.</sys:String>
     <sys:String x:Key="PromptImportCount">تعداد دستورهای افزوده‌شده: {0}</sys:String>
     <sys:String x:Key="PromptImportFailed">درون‌ریزی ناموفق بود</sys:String>
@@ -572,10 +575,9 @@ localhost;127.*;10.*;192.168.*;*.example.com</sys:String>
     <sys:String x:Key="SharedPromptDown">انتقال به پایین</sys:String>
     <sys:String x:Key="SharedPromptInvalid">نام دستور را وارد کنید و دست‌کم یک پیام بنویسید. هیچ پیامی نباید خالی باشد.</sys:String>
     <sys:String x:Key="SharedPromptDuplicateName">دستوری با این نام در این دسته وجود دارد.</sys:String>
-    <sys:String x:Key="SharedPromptDelete">دستور مشترک «{0}» حذف شود؟</sys:String>
     <sys:String x:Key="SharedPromptRevert">این سرویس‌ها از دستور پیش‌فرض استفاده خواهند کرد: {0}</sys:String>
-    <sys:String x:Key="SharedPromptNewDefault">«{0}» دستور پیش‌فرض این دسته خواهد شد.</sys:String>
-    <sys:String x:Key="SharedPromptRestoreDefault">این آخرین دستور این دسته است. پس از حذف، دستور داخلی «{0}» بازیابی و به‌عنوان پیش‌فرض انتخاب می‌شود.</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">«{1}» دستور پیش‌فرض برای «{0}» خواهد شد.</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">دستور داخلی «{1}» به‌عنوان پیش‌فرض «{0}» بازیابی می‌شود.</sys:String>
     <sys:String x:Key="SharedPromptTextVariables">متغیرها: $source (زبان مبدأ)، $target (زبان مقصد)، $content (متن ورودی)</sys:String>
     <sys:String x:Key="SharedPromptOcrVariables">متغیر: $target (زبان تشخیص). تصویر همراه درخواست ارسال می‌شود.</sys:String>
     <sys:String x:Key="NewPrompt">پرامپت جدید</sys:String>
